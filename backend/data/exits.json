@@ -1,0 +1,100 @@
+{
+  "meta": {
+    "verified_by_hand": false,
+    "note": "Baseline exit landmarks, lift/escalator access, and coach recommendations for key Pink, Purple, and Aqua stations. Verify exact gate labels on station signage."
+  },
+  "exits": {
+    "PINK_MAAN": {
+      "recommended_coach": 1,
+      "gates": [
+        { "id": "A", "landmark": "Maan Gaon & Phase 3 IT Park Gate", "lift": true, "escalator": true, "auto_stand": true },
+        { "id": "B", "landmark": "Tech Mahindra / TCS Phase 3 Side", "lift": true, "escalator": true, "auto_stand": true }
+      ]
+    },
+    "PINK_HINJAWADI_P2_C1": {
+      "recommended_coach": 2,
+      "gates": [
+        { "id": "A", "landmark": "Wipro Circle & Infosys Phase 2 Bus Bay", "lift": true, "escalator": true, "auto_stand": true },
+        { "id": "B", "landmark": "Qubix Business Park Side", "lift": true, "escalator": false, "auto_stand": true }
+      ]
+    },
+    "PINK_HINJAWADI_P1": {
+      "recommended_coach": 2,
+      "gates": [
+        { "id": "A", "landmark": "Persistent / Rajiv Gandhi Infotech Park Phase 1", "lift": true, "escalator": true, "auto_stand": true },
+        { "id": "B", "landmark": "Xion Mall & Hinjawadi Bridge Side", "lift": true, "escalator": true, "auto_stand": true }
+      ]
+    },
+    "PINK_WAKAD_CHOWK": {
+      "recommended_coach": 3,
+      "gates": [
+        { "id": "A", "landmark": "Wakad Bus Stand & Pimple Saudagar Road", "lift": true, "escalator": true, "auto_stand": true },
+        { "id": "B", "landmark": "Hinjawadi Flyover & Phoenix Mall Side", "lift": true, "escalator": true, "auto_stand": true }
+      ]
+    },
+    "PINK_BALEWADI_HIGH_ST": {
+      "recommended_coach": 2,
+      "gates": [
+        { "id": "A", "landmark": "Balewadi High Street Cafes & Corporate Towers", "lift": true, "escalator": true, "auto_stand": true },
+        { "id": "B", "landmark": "Baner-Balewadi Link Road", "lift": true, "escalator": true, "auto_stand": false }
+      ]
+    },
+    "PINK_BANER_GAON": {
+      "recommended_coach": 2,
+      "gates": [
+        { "id": "A", "landmark": "Baner Road / Jupiter Hospital Side", "lift": true, "escalator": true, "auto_stand": true },
+        { "id": "B", "landmark": "Sus Road / Pashan Link", "lift": true, "escalator": true, "auto_stand": true }
+      ]
+    },
+    "PINK_AUNDH": {
+      "recommended_coach": 1,
+      "gates": [
+        { "id": "A", "landmark": "Parihar Chowk & ITI Road Side", "lift": true, "escalator": true, "auto_stand": true },
+        { "id": "B", "landmark": "Bremen Chowk / Westend Mall Side", "lift": true, "escalator": true, "auto_stand": true }
+      ]
+    },
+    "PINK_SPPU": {
+      "recommended_coach": 2,
+      "gates": [
+        { "id": "A", "landmark": "SPPU Main Gate (University Circle)", "lift": true, "escalator": true, "auto_stand": true },
+        { "id": "B", "landmark": "Ganeshkhind Road / E-Square Side", "lift": true, "escalator": true, "auto_stand": true }
+      ]
+    },
+    "PINK_SHIVAJI_NAGAR": {
+      "recommended_coach": 3,
+      "gates": [
+        { "id": "A", "landmark": "Shivajinagar Railway Station & MSRTC Bus Stand", "lift": true, "escalator": true, "auto_stand": true },
+        { "id": "B", "landmark": "COEP / Sancheti Hospital Footbridge", "lift": true, "escalator": true, "auto_stand": true }
+      ]
+    },
+    "CIVIL_COURT": {
+      "recommended_coach": 2,
+      "gates": [
+        { "id": "A", "landmark": "District & Sessions Court Gate, Nyaymurti Ranade Path", "lift": true, "escalator": true, "auto_stand": true },
+        { "id": "B", "landmark": "Mutha Riverfront / Kasba Peth Bridge Side", "lift": true, "escalator": true, "auto_stand": true },
+        { "id": "C", "landmark": "PMC / Kamgar Putala PMPML Bus Stop", "lift": true, "escalator": true, "auto_stand": true }
+      ]
+    },
+    "PURPLE_SWARGATE": {
+      "recommended_coach": 3,
+      "gates": [
+        { "id": "A", "landmark": "Swargate ST Stand & PMPML Hub", "lift": true, "escalator": true, "auto_stand": true },
+        { "id": "B", "landmark": "Jedhe Chowk / Sarasbaug Side", "lift": true, "escalator": true, "auto_stand": true }
+      ]
+    },
+    "AQUA_VANAZ": {
+      "recommended_coach": 1,
+      "gates": [
+        { "id": "A", "landmark": "Paud Road / Kothrud Depot Bus Bay", "lift": true, "escalator": true, "auto_stand": true },
+        { "id": "B", "landmark": "MIT College Road / Karishma Society Side", "lift": true, "escalator": true, "auto_stand": true }
+      ]
+    },
+    "AQUA_RAMWADI": {
+      "recommended_coach": 3,
+      "gates": [
+        { "id": "A", "landmark": "Nagar Road / Viman Nagar Rapido Feeder Stand", "lift": true, "escalator": true, "auto_stand": true },
+        { "id": "B", "landmark": "Kharadi / EON IT Park Shuttle Bay", "lift": true, "escalator": true, "auto_stand": true }
+      ]
+    }
+  }
+}

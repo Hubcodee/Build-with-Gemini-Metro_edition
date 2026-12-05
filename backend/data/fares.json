@@ -1,0 +1,28 @@
+{
+  "meta": {
+    "note": "Maha Metro (Purple/Aqua) & Puneri Metro Line 3 (Pink) distance-based slabs; auto meter estimate is illustrative and should be confirmed against current Pune RTO tariff."
+  },
+  "metro_slabs": {
+    "PINK": [
+      { "max_km": 2, "token_inr": 12, "smart_card_inr": 11 },
+      { "max_km": 4, "token_inr": 25, "smart_card_inr": 23 },
+      { "max_km": 8, "token_inr": 37, "smart_card_inr": 33 },
+      { "max_km": 12, "token_inr": 43, "smart_card_inr": 39 },
+      { "max_km": 18, "token_inr": 49, "smart_card_inr": 44 },
+      { "max_km": 999, "token_inr": 62, "smart_card_inr": 56 }
+    ],
+    "MAHA_METRO": [
+      { "max_km": 2, "token_inr": 10, "smart_card_inr": 9 },
+      { "max_km": 4, "token_inr": 20, "smart_card_inr": 18 },
+      { "max_km": 12, "token_inr": 30, "smart_card_inr": 27 },
+      { "max_km": 18, "token_inr": 40, "smart_card_inr": 36 },
+      { "max_km": 999, "token_inr": 50, "smart_card_inr": 45 }
+    ]
+  },
+  "auto_rickshaw": {
+    "base_fare_inr": 25,
+    "base_distance_km": 1.5,
+    "per_km_inr": 17,
+    "pool_max_riders": 3
+  }
+}

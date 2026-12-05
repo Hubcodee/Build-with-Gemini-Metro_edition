@@ -1,0 +1,36 @@
+{
+  "meta": {
+    "unit": "kg CO2e per passenger-km",
+    "sources": [
+      "India GHG Program (WRI India, CII, TERI) — India Specific Road Transport Emission Factors v1.0",
+      "ICCT India urban transport & Indian Metro LCA benchmarks (e.g. Mumbai Metro grid-adjusted LCA)"
+    ]
+  },
+  "factors": {
+    "petrol_car": {
+      "kg_co2_per_pkm": 0.135,
+      "label": "Petrol Car (single occupant, <1400cc)",
+      "citation": "India GHG Program v1.0 (0.130-0.140 kg CO2/km)"
+    },
+    "cng_auto": {
+      "kg_co2_per_pkm": 0.108,
+      "label": "CNG Auto-Rickshaw (single passenger)",
+      "citation": "India GHG Program v1.0 (0.108 kg CO2/km)"
+    },
+    "two_wheeler": {
+      "kg_co2_per_pkm": 0.042,
+      "label": "Petrol Two-Wheeler",
+      "citation": "India GHG Program v1.0 (0.032-0.052 kg CO2/km)"
+    },
+    "metro": {
+      "kg_co2_per_pkm": 0.025,
+      "label": "Urban Electric Metro Rail",
+      "citation": "Indian Metro LCA benchmark (~0.025 kg CO2e/passenger-km)"
+    },
+    "intracity_bus": {
+      "kg_co2_per_pkm": 0.015161,
+      "label": "Intracity Bus / PMPML Feeder",
+      "citation": "India GHG Program v1.0 (0.015161 kg CO2/passenger-km)"
+    }
+  }
+}

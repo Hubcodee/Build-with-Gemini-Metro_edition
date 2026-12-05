@@ -1,0 +1,171 @@
+{
+  "meta": {
+    "city": "Pune",
+    "updated_at": "2026-12-04",
+    "verification_note": "Station sequence and names compiled from Maha Metro & Puneri Metro (Line 3) sources. Approximate lat/lng and inter-station run times marked coords_verified=false should be verified on-site."
+  },
+  "lines": [
+    {
+      "id": "PINK",
+      "name": {
+        "en": "Pink Line (Line 3 — Hinjawadi to Civil Court)",
+        "mr": "पिंक लाईन (लाईन ३ — हिंजवडी ते सिव्हिल कोर्ट)",
+        "hi": "पिंक लाइन (लाइन 3 — हिंजवडी से सिविल कोर्ट)"
+      },
+      "color": "#ec4899",
+      "operator": "Puneri Metro (PMRDA PPP)",
+      "station_ids": [
+        "PINK_MAAN",
+        "PINK_MAAN_MIDC",
+        "PINK_MAAN_DEPOT",
+        "PINK_HINJAWADI_P2_C2",
+        "PINK_HINJAWADI_P2_C1",
+        "PINK_PADMABHUSHAN",
+        "PINK_SHIVAJI_CHOWK_HINJAWADI",
+        "PINK_HINJAWADI_P1",
+        "PINK_WAKAD_CHOWK",
+        "PINK_BALEWADI_STADIUM",
+        "PINK_MITCON",
+        "PINK_RK_LAXMAN",
+        "PINK_BALEWADI_HIGH_ST",
+        "PINK_BALEWADI_PHATA",
+        "PINK_BANER_GAON",
+        "PINK_BANER_PASHAN",
+        "PINK_AUNDH",
+        "PINK_SAKAL_NAGAR",
+        "PINK_SPPU",
+        "PINK_BHOSALE_NAGAR",
+        "PINK_AGRI_COLLEGE",
+        "PINK_SHIVAJI_NAGAR",
+        "CIVIL_COURT"
+      ]
+    },
+    {
+      "id": "PURPLE",
+      "name": {
+        "en": "Purple Line (PCMC to Swargate)",
+        "mr": "पर्पल लाईन (पीसीएमसी ते स्वारगेट)",
+        "hi": "पर्पल लाइन (पीसीएमसी से स्वारगेट)"
+      },
+      "color": "#9333ea",
+      "operator": "Maha Metro",
+      "station_ids": [
+        "PURPLE_PCMC",
+        "PURPLE_SANT_TUKARAM",
+        "PURPLE_BHOSARI",
+        "PURPLE_KASARWADI",
+        "PURPLE_PHUGEWADI",
+        "PURPLE_DAPODI",
+        "PURPLE_BOPODI",
+        "PURPLE_KHADKI",
+        "PURPLE_RANGE_HILL",
+        "PURPLE_SHIVAJI_NAGAR",
+        "CIVIL_COURT",
+        "PURPLE_KASBA_PETH",
+        "PURPLE_MANDAI",
+        "PURPLE_SWARGATE"
+      ]
+    },
+    {
+      "id": "AQUA",
+      "name": {
+        "en": "Aqua Line (Vanaz to Ramwadi)",
+        "mr": "अ‍ॅक्वा लाईन (वनाझ ते रामवाडी)",
+        "hi": "एक्वा लाइन (वनाज़ से रामवाड़ी)"
+      },
+      "color": "#06b6d4",
+      "operator": "Maha Metro",
+      "station_ids": [
+        "AQUA_VANAZ",
+        "AQUA_ANAND_NAGAR",
+        "AQUA_IDEAL_COLONY",
+        "AQUA_NAL_STOP",
+        "AQUA_GARWARE",
+        "AQUA_DECCAN",
+        "AQUA_SAMBHAJI",
+        "AQUA_PMC",
+        "CIVIL_COURT",
+        "AQUA_MANGALWAR_PETH",
+        "AQUA_RAILWAY_STATION",
+        "AQUA_RUBY_HALL",
+        "AQUA_BUND_GARDEN",
+        "AQUA_YERAWADA",
+        "AQUA_KALYANI_NAGAR",
+        "AQUA_RAMWADI"
+      ]
+    }
+  ],
+  "stations": {
+    "PINK_MAAN": { "id": "PINK_MAAN", "lines": ["PINK"], "interchange": false, "underground": false, "name": { "en": "Maan (Hinjawadi Phase 3)", "mr": "माण (हिंजवडी फेज ३)", "hi": "माण (हिंजवडी फेज 3)" }, "lat": 18.5895, "lng": 73.6880, "coords_verified": false, "distance_to_next_km": 1.1, "run_time_to_next_s": 120 },
+    "PINK_MAAN_MIDC": { "id": "PINK_MAAN_MIDC", "lines": ["PINK"], "interchange": false, "underground": false, "name": { "en": "Maan MIDC Circle Phase II", "mr": "माण एमआयडीसी सर्कल फेज २", "hi": "माण एमआईडीसी सर्कल फेज 2" }, "lat": 18.5872, "lng": 73.6975, "coords_verified": false, "distance_to_next_km": 1.0, "run_time_to_next_s": 110 },
+    "PINK_MAAN_DEPOT": { "id": "PINK_MAAN_DEPOT", "lines": ["PINK"], "interchange": false, "underground": false, "name": { "en": "Maan Bus Depot", "mr": "माण बस डेपो", "hi": "माण बस डिपो" }, "lat": 18.5855, "lng": 73.7060, "coords_verified": false, "distance_to_next_km": 1.1, "run_time_to_next_s": 115 },
+    "PINK_HINJAWADI_P2_C2": { "id": "PINK_HINJAWADI_P2_C2", "lines": ["PINK"], "interchange": false, "underground": false, "name": { "en": "Hinjawadi Phase II Circle II", "mr": "हिंजवडी फेज २ सर्कल २", "hi": "हिंजवडी फेज 2 सर्कल 2" }, "lat": 18.5880, "lng": 73.7155, "coords_verified": false, "distance_to_next_km": 1.0, "run_time_to_next_s": 110 },
+    "PINK_HINJAWADI_P2_C1": { "id": "PINK_HINJAWADI_P2_C1", "lines": ["PINK"], "interchange": false, "underground": false, "name": { "en": "Hinjawadi Phase II Circle I (Wipro)", "mr": "हिंजवडी फेज २ सर्कल १ (विप्रो)", "hi": "हिंजवडी फेज 2 सर्कल 1 (विप्रो)" }, "lat": 18.5912, "lng": 73.7248, "coords_verified": false, "distance_to_next_km": 1.0, "run_time_to_next_s": 110 },
+    "PINK_PADMABHUSHAN": { "id": "PINK_PADMABHUSHAN", "lines": ["PINK"], "interchange": false, "underground": false, "name": { "en": "Padmabhushan Chowk", "mr": "पद्मभूषण चौक", "hi": "पद्मभूषण चौक" }, "lat": 18.5918, "lng": 73.7330, "coords_verified": false, "distance_to_next_km": 0.9, "run_time_to_next_s": 100 },
+    "PINK_SHIVAJI_CHOWK_HINJAWADI": { "id": "PINK_SHIVAJI_CHOWK_HINJAWADI", "lines": ["PINK"], "interchange": false, "underground": false, "name": { "en": "Shivaji Maharaj Chowk, Hinjawadi", "mr": "शिव छत्रपती शिवाजी महाराज चौक, हिंजवडी", "hi": "शिव छत्रपति शिवाजी महाराज चौक, हिंजवडी" }, "lat": 18.5915, "lng": 73.7410, "coords_verified": false, "distance_to_next_km": 1.1, "run_time_to_next_s": 115 },
+    "PINK_HINJAWADI_P1": { "id": "PINK_HINJAWADI_P1", "lines": ["PINK"], "interchange": false, "underground": false, "name": { "en": "Hinjawadi Phase I", "mr": "हिंजवडी फेज १", "hi": "हिंजवडी फेज 1" }, "lat": 18.5930, "lng": 73.7495, "coords_verified": false, "distance_to_next_km": 1.2, "run_time_to_next_s": 120 },
+    "PINK_WAKAD_CHOWK": { "id": "PINK_WAKAD_CHOWK", "lines": ["PINK"], "interchange": false, "underground": false, "name": { "en": "Wakad Chowk", "mr": "वाकड चौक", "hi": "वाकड़ चौक" }, "lat": 18.5948, "lng": 73.7602, "coords_verified": false, "distance_to_next_km": 1.3, "run_time_to_next_s": 125 },
+    "PINK_BALEWADI_STADIUM": { "id": "PINK_BALEWADI_STADIUM", "lines": ["PINK"], "interchange": false, "underground": false, "name": { "en": "Balewadi Sports Complex", "mr": "बालेवाडी क्रीडा संकुल", "hi": "बालेवाड़ी खेल परिसर" }, "lat": 18.5790, "lng": 73.7625, "coords_verified": false, "distance_to_next_km": 1.0, "run_time_to_next_s": 105 },
+    "PINK_MITCON": { "id": "PINK_MITCON", "lines": ["PINK"], "interchange": false, "underground": false, "name": { "en": "Mitcon Balewadi", "mr": "मिटकॉन बालेवाडी", "hi": "मिटकॉन बालेवाड़ी" }, "lat": 18.5740, "lng": 73.7702, "coords_verified": false, "distance_to_next_km": 0.9, "run_time_to_next_s": 100 },
+    "PINK_RK_LAXMAN": { "id": "PINK_RK_LAXMAN", "lines": ["PINK"], "interchange": false, "underground": false, "name": { "en": "R K Laxman Museum Balewadi", "mr": "आर. के. लक्ष्मण संग्रहालय बालेवाडी", "hi": "आर. के. लक्ष्मण संग्रहालय बालेवाड़ी" }, "lat": 18.5705, "lng": 73.7765, "coords_verified": false, "distance_to_next_km": 0.9, "run_time_to_next_s": 100 },
+    "PINK_BALEWADI_HIGH_ST": { "id": "PINK_BALEWADI_HIGH_ST", "lines": ["PINK"], "interchange": false, "underground": false, "name": { "en": "Balewadi High Street", "mr": "बालेवाडी हाय स्ट्रीट", "hi": "बालेवाड़ी हाई स्ट्रीट" }, "lat": 18.5675, "lng": 73.7820, "coords_verified": false, "distance_to_next_km": 1.0, "run_time_to_next_s": 110 },
+    "PINK_BALEWADI_PHATA": { "id": "PINK_BALEWADI_PHATA", "lines": ["PINK"], "interchange": false, "underground": false, "name": { "en": "Balewadi Phata", "mr": "बालेवाडी फाटा", "hi": "बालेवाड़ी फाटा" }, "lat": 18.5625, "lng": 73.7875, "coords_verified": false, "distance_to_next_km": 1.0, "run_time_to_next_s": 105 },
+    "PINK_BANER_GAON": { "id": "PINK_BANER_GAON", "lines": ["PINK"], "interchange": false, "underground": false, "name": { "en": "Baner Gaon", "mr": "बाणेर गाव", "hi": "बाणेर गांव" }, "lat": 18.5590, "lng": 73.7942, "coords_verified": false, "distance_to_next_km": 1.1, "run_time_to_next_s": 110 },
+    "PINK_BANER_PASHAN": { "id": "PINK_BANER_PASHAN", "lines": ["PINK"], "interchange": false, "underground": false, "name": { "en": "Baner-Pashan Link Road", "mr": "बाणेर-पाषाण लिंक रोड", "hi": "बाणेर-पाषाण लिंक रोड" }, "lat": 18.5555, "lng": 73.8020, "coords_verified": false, "distance_to_next_km": 1.1, "run_time_to_next_s": 115 },
+    "PINK_AUNDH": { "id": "PINK_AUNDH", "lines": ["PINK"], "interchange": false, "underground": false, "name": { "en": "Aundh", "mr": "औंध", "hi": "औंध" }, "lat": 18.5562, "lng": 73.8120, "coords_verified": false, "distance_to_next_km": 1.0, "run_time_to_next_s": 105 },
+    "PINK_SAKAL_NAGAR": { "id": "PINK_SAKAL_NAGAR", "lines": ["PINK"], "interchange": false, "underground": false, "name": { "en": "Sakal Nagar", "mr": "सकाळ नगर", "hi": "सकाल नगर" }, "lat": 18.5535, "lng": 73.8205, "coords_verified": false, "distance_to_next_km": 1.0, "run_time_to_next_s": 105 },
+    "PINK_SPPU": { "id": "PINK_SPPU", "lines": ["PINK"], "interchange": false, "underground": false, "name": { "en": "Savitribai Phule Pune University (SPPU)", "mr": "सावित्रीबाई फुले पुणे विद्यापीठ", "hi": "सावित्रीबाई फुले पुणे विश्वविद्यालय" }, "lat": 18.5495, "lng": 73.8295, "coords_verified": false, "distance_to_next_km": 1.1, "run_time_to_next_s": 115 },
+    "PINK_BHOSALE_NAGAR": { "id": "PINK_BHOSALE_NAGAR", "lines": ["PINK"], "interchange": false, "underground": false, "name": { "en": "Bhosale Nagar", "mr": "भोसले नगर", "hi": "भोसले नगर" }, "lat": 18.5425, "lng": 73.8375, "coords_verified": false, "distance_to_next_km": 0.9, "run_time_to_next_s": 100 },
+    "PINK_AGRI_COLLEGE": { "id": "PINK_AGRI_COLLEGE", "lines": ["PINK"], "interchange": false, "underground": false, "name": { "en": "Agriculture College", "mr": "कृषी महाविद्यालय", "hi": "कृषि महाविद्यालय" }, "lat": 18.5365, "lng": 73.8442, "coords_verified": false, "distance_to_next_km": 0.9, "run_time_to_next_s": 100 },
+    "PINK_SHIVAJI_NAGAR": { "id": "PINK_SHIVAJI_NAGAR", "lines": ["PINK"], "interchange": false, "underground": false, "name": { "en": "Shivaji Nagar (Line 3)", "mr": "शिवाजी नगर (लाईन ३)", "hi": "शिवाजी नगर (लाइन 3)" }, "lat": 18.5318, "lng": 73.8495, "coords_verified": false, "distance_to_next_km": 0.9, "run_time_to_next_s": 105 },
+
+    "CIVIL_COURT": { "id": "CIVIL_COURT", "lines": ["PINK", "PURPLE", "AQUA"], "interchange": true, "underground": true, "name": { "en": "Civil Court (District Court Interchange)", "mr": "सिव्हिल कोर्ट (जिल्हा न्यायालय इंटरचेंज)", "hi": "सिविल कोर्ट (जिला न्यायालय इंटरचेंज)" }, "lat": 18.5286, "lng": 73.8553, "coords_verified": false, "distance_to_next_km": 1.1, "run_time_to_next_s": 120 },
+
+    "PURPLE_PCMC": { "id": "PURPLE_PCMC", "lines": ["PURPLE"], "interchange": false, "underground": false, "name": { "en": "PCMC", "mr": "पीसीएमसी", "hi": "पीसीएमसी" }, "lat": 18.6289, "lng": 73.8035, "coords_verified": false, "distance_to_next_km": 1.4, "run_time_to_next_s": 130 },
+    "PURPLE_SANT_TUKARAM": { "id": "PURPLE_SANT_TUKARAM", "lines": ["PURPLE"], "interchange": false, "underground": false, "name": { "en": "Sant Tukaram Nagar", "mr": "संत तुकाराम नगर", "hi": "संत तुकाराम नगर" }, "lat": 18.6188, "lng": 73.8124, "coords_verified": false, "distance_to_next_km": 1.3, "run_time_to_next_s": 120 },
+    "PURPLE_BHOSARI": { "id": "PURPLE_BHOSARI", "lines": ["PURPLE"], "interchange": false, "underground": false, "name": { "en": "Bhosari (Nashik Phata)", "mr": "भोसरी (नाशिक फाटा)", "hi": "भोसरी (नाशिक फाटा)" }, "lat": 18.6095, "lng": 73.8195, "coords_verified": false, "distance_to_next_km": 1.2, "run_time_to_next_s": 115 },
+    "PURPLE_KASARWADI": { "id": "PURPLE_KASARWADI", "lines": ["PURPLE"], "interchange": false, "underground": false, "name": { "en": "Kasarwadi", "mr": "कासारवाडी", "hi": "कासारवाड़ी" }, "lat": 18.6002, "lng": 73.8228, "coords_verified": false, "distance_to_next_km": 1.3, "run_time_to_next_s": 120 },
+    "PURPLE_PHUGEWADI": { "id": "PURPLE_PHUGEWADI", "lines": ["PURPLE"], "interchange": false, "underground": false, "name": { "en": "Phugewadi", "mr": "फुगेवाडी", "hi": "फुगेवाड़ी" }, "lat": 18.5892, "lng": 73.8280, "coords_verified": false, "distance_to_next_km": 1.2, "run_time_to_next_s": 115 },
+    "PURPLE_DAPODI": { "id": "PURPLE_DAPODI", "lines": ["PURPLE"], "interchange": false, "underground": false, "name": { "en": "Dapodi", "mr": "दापोडी", "hi": "दापोड़ी" }, "lat": 18.5795, "lng": 73.8330, "coords_verified": false, "distance_to_next_km": 1.2, "run_time_to_next_s": 115 },
+    "PURPLE_BOPODI": { "id": "PURPLE_BOPODI", "lines": ["PURPLE"], "interchange": false, "underground": false, "name": { "en": "Bopodi", "mr": "बोपोडी", "hi": "बोपोड़ी" }, "lat": 18.5702, "lng": 73.8365, "coords_verified": false, "distance_to_next_km": 1.3, "run_time_to_next_s": 120 },
+    "PURPLE_KHADKI": { "id": "PURPLE_KHADKI", "lines": ["PURPLE"], "interchange": false, "underground": false, "name": { "en": "Khadki", "mr": "खडकी", "hi": "खड़की" }, "lat": 18.5612, "lng": 73.8415, "coords_verified": false, "distance_to_next_km": 1.4, "run_time_to_next_s": 125 },
+    "PURPLE_RANGE_HILL": { "id": "PURPLE_RANGE_HILL", "lines": ["PURPLE"], "interchange": false, "underground": false, "name": { "en": "Range Hill", "mr": "रेंज हिल", "hi": "रेंज हिल" }, "lat": 18.5450, "lng": 73.8448, "coords_verified": false, "distance_to_next_km": 1.5, "run_time_to_next_s": 130 },
+    "PURPLE_SHIVAJI_NAGAR": { "id": "PURPLE_SHIVAJI_NAGAR", "lines": ["PURPLE"], "interchange": false, "underground": true, "name": { "en": "Shivaji Nagar (Underground)", "mr": "शिवाजी नगर (भूमिगत)", "hi": "शिवाजी नगर (भूमिगत)" }, "lat": 18.5322, "lng": 73.8505, "coords_verified": false, "distance_to_next_km": 1.0, "run_time_to_next_s": 110 },
+    "PURPLE_KASBA_PETH": { "id": "PURPLE_KASBA_PETH", "lines": ["PURPLE"], "interchange": false, "underground": true, "name": { "en": "Kasba Peth", "mr": "कसबा पेठ", "hi": "कसबा पेठ" }, "lat": 18.5210, "lng": 73.8570, "coords_verified": false, "distance_to_next_km": 0.9, "run_time_to_next_s": 100 },
+    "PURPLE_MANDAI": { "id": "PURPLE_MANDAI", "lines": ["PURPLE"], "interchange": false, "underground": true, "name": { "en": "Mahatma Phule Mandai", "mr": "महात्मा फुले मंडई", "hi": "महात्मा फुले मंडई" }, "lat": 18.5130, "lng": 73.8575, "coords_verified": false, "distance_to_next_km": 1.4, "run_time_to_next_s": 125 },
+    "PURPLE_SWARGATE": { "id": "PURPLE_SWARGATE", "lines": ["PURPLE"], "interchange": false, "underground": true, "name": { "en": "Swargate", "mr": "स्वारगेट", "hi": "स्वारगेट" }, "lat": 18.5018, "lng": 73.8588, "coords_verified": false, "distance_to_next_km": 0.0, "run_time_to_next_s": 0 },
+
+    "AQUA_VANAZ": { "id": "AQUA_VANAZ", "lines": ["AQUA"], "interchange": false, "underground": false, "name": { "en": "Vanaz", "mr": "वनाझ", "hi": "वनाज़" }, "lat": 18.5112, "lng": 73.8035, "coords_verified": false, "distance_to_next_km": 1.0, "run_time_to_next_s": 105 },
+    "AQUA_ANAND_NAGAR": { "id": "AQUA_ANAND_NAGAR", "lines": ["AQUA"], "interchange": false, "underground": false, "name": { "en": "Anand Nagar", "mr": "आनंद नगर", "hi": "आनंद नगर" }, "lat": 18.5138, "lng": 73.8122, "coords_verified": false, "distance_to_next_km": 0.9, "run_time_to_next_s": 100 },
+    "AQUA_IDEAL_COLONY": { "id": "AQUA_IDEAL_COLONY", "lines": ["AQUA"], "interchange": false, "underground": false, "name": { "en": "Ideal Colony", "mr": "आयडियल कॉलनी", "hi": "आइडियल कॉलोनी" }, "lat": 18.5142, "lng": 73.8198, "coords_verified": false, "distance_to_next_km": 0.9, "run_time_to_next_s": 100 },
+    "AQUA_NAL_STOP": { "id": "AQUA_NAL_STOP", "lines": ["AQUA"], "interchange": false, "underground": false, "name": { "en": "Nal Stop", "mr": "नळ स्टॉप", "hi": "नल स्टॉप" }, "lat": 18.5135, "lng": 73.8285, "coords_verified": false, "distance_to_next_km": 0.9, "run_time_to_next_s": 100 },
+    "AQUA_GARWARE": { "id": "AQUA_GARWARE", "lines": ["AQUA"], "interchange": false, "underground": false, "name": { "en": "Garware College", "mr": "गरवारे कॉलेज", "hi": "गरवारे कॉलेज" }, "lat": 18.5138, "lng": 73.8370, "coords_verified": false, "distance_to_next_km": 0.8, "run_time_to_next_s": 95 },
+    "AQUA_DECCAN": { "id": "AQUA_DECCAN", "lines": ["AQUA"], "interchange": false, "underground": false, "name": { "en": "Deccan Gymkhana", "mr": "डेक्कन जिमखाना", "hi": "डेक्कन जिमखाना" }, "lat": 18.5158, "lng": 73.8415, "coords_verified": false, "distance_to_next_km": 0.7, "run_time_to_next_s": 90 },
+    "AQUA_SAMBHAJI": { "id": "AQUA_SAMBHAJI", "lines": ["AQUA"], "interchange": false, "underground": false, "name": { "en": "Chhatrapati Sambhaji Udyan", "mr": "छत्रपती संभाजी उद्यान", "hi": "छत्रपति संभाजी उद्यान" }, "lat": 18.5205, "lng": 73.8458, "coords_verified": false, "distance_to_next_km": 0.8, "run_time_to_next_s": 95 },
+    "AQUA_PMC": { "id": "AQUA_PMC", "lines": ["AQUA"], "interchange": false, "underground": false, "name": { "en": "PMC", "mr": "पुणे महानगरपालिका (PMC)", "hi": "पुणे महानगरपालिका (PMC)" }, "lat": 18.5245, "lng": 73.8515, "coords_verified": false, "distance_to_next_km": 0.7, "run_time_to_next_s": 90 },
+    "AQUA_MANGALWAR_PETH": { "id": "AQUA_MANGALWAR_PETH", "lines": ["AQUA"], "interchange": false, "underground": false, "name": { "en": "Mangalwar Peth", "mr": "मंगळवार पेठ", "hi": "मंगलवार पेठ" }, "lat": 18.5285, "lng": 73.8645, "coords_verified": false, "distance_to_next_km": 1.0, "run_time_to_next_s": 105 },
+    "AQUA_RAILWAY_STATION": { "id": "AQUA_RAILWAY_STATION", "lines": ["AQUA"], "interchange": false, "underground": false, "name": { "en": "Pune Railway Station", "mr": "पुणे रेल्वे स्टेशन", "hi": "पुणे रेलवे स्टेशन" }, "lat": 18.5290, "lng": 73.8745, "coords_verified": false, "distance_to_next_km": 0.9, "run_time_to_next_s": 100 },
+    "AQUA_RUBY_HALL": { "id": "AQUA_RUBY_HALL", "lines": ["AQUA"], "interchange": false, "underground": false, "name": { "en": "Ruby Hall Clinic", "mr": "रुबी हॉल क्लिनिक", "hi": "रूबी हॉल क्लिनिक" }, "lat": 18.5322, "lng": 73.8780, "coords_verified": false, "distance_to_next_km": 1.1, "run_time_to_next_s": 110 },
+    "AQUA_BUND_GARDEN": { "id": "AQUA_BUND_GARDEN", "lines": ["AQUA"], "interchange": false, "underground": false, "name": { "en": "Bund Garden", "mr": "बंड गार्डन", "hi": "बंड गार्डन" }, "lat": 18.5405, "lng": 73.8842, "coords_verified": false, "distance_to_next_km": 1.3, "run_time_to_next_s": 120 },
+    "AQUA_YERAWADA": { "id": "AQUA_YERAWADA", "lines": ["AQUA"], "interchange": false, "underground": false, "name": { "en": "Yerawada", "mr": "येरवडा", "hi": "येरवडा" }, "lat": 18.5485, "lng": 73.8920, "coords_verified": false, "distance_to_next_km": 1.4, "run_time_to_next_s": 125 },
+    "AQUA_KALYANI_NAGAR": { "id": "AQUA_KALYANI_NAGAR", "lines": ["AQUA"], "interchange": false, "underground": false, "name": { "en": "Kalyani Nagar", "mr": "कल्याणी नगर", "hi": "कल्याणी नगर" }, "lat": 18.5495, "lng": 73.9035, "coords_verified": false, "distance_to_next_km": 1.2, "run_time_to_next_s": 115 },
+    "AQUA_RAMWADI": { "id": "AQUA_RAMWADI", "lines": ["AQUA"], "interchange": false, "underground": false, "name": { "en": "Ramwadi", "mr": "रामवाडी", "hi": "रामवाड़ी" }, "lat": 18.5538, "lng": 73.9135, "coords_verified": false, "distance_to_next_km": 0.0, "run_time_to_next_s": 0 }
+  },
+  "offline_alerts": {
+    "next_stop": {
+      "en": "Next stop is yours: {station}. Please get ready to exit.",
+      "mr": "पुढील स्थानक तुमचे आहे: {station}. उतरण्याची तयारी करा.",
+      "hi": "अगला स्टेशन आपका है: {station}। उतरने के लिए तैयार रहें।"
+    },
+    "arrived": {
+      "en": "You have arrived at {station}. Check Exit guide for lift and feeder info.",
+      "mr": "तुम्ही {station} स्थानकावर पोहोचला आहात. लिफ्ट आणि फीडर माहितीसाठी एक्झिट गाईड पहा.",
+      "hi": "आप {station} स्टेशन पर पहुँच गए हैं। लिफ्ट और फीडर जानकारी के लिए एग्ज़िट गाइड देखें।"
+    },
+    "interchange": {
+      "en": "Interchange ahead at Civil Court for Purple and Aqua lines.",
+      "mr": "पुढे सिव्हिल कोर्ट येथे पर्पल आणि अ‍ॅक्वा लाईनसाठी बदल करा.",
+      "hi": "आगे सिविल कोर्ट पर पर्पल और एक्वा लाइन के लिए इंटरचेंज है।"
+    }
+  }
+}

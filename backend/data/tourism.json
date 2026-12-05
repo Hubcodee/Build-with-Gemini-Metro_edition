@@ -1,0 +1,120 @@
+{
+  "destinations": [
+    {
+      "id": "shaniwar_wada",
+      "name": "Shaniwar Wada",
+      "category": "Heritage Fort",
+      "station_id": "PURPLE_KASBA_PETH",
+      "distance_from_station": "400 m walk (5 min)",
+      "best_time": "9:00 AM – 6:30 PM",
+      "summary": "18th-century Peshwa fortification in the heart of old Pune.",
+      "nearby_spots": [
+        { "name": "Lal Mahal", "type": "Sight", "station_id": "PURPLE_KASBA_PETH", "note": "300 m from Shaniwar Wada" },
+        { "name": "Sujata Mastani (Sadashiv Peth)", "type": "Cafe", "station_id": "PURPLE_KASBA_PETH", "note": "Iconic Pune mango mastani" },
+        { "name": "Durvankur Dining Hall", "type": "Restaurant", "station_id": "PURPLE_MANDAI", "note": "Classic Maharashtrian thali" }
+      ]
+    },
+    {
+      "id": "dagadusheth",
+      "name": "Dagadusheth Halwai Ganpati & Tulshibaug",
+      "category": "Temple & Market",
+      "station_id": "PURPLE_MANDAI",
+      "distance_from_station": "350 m walk (4 min)",
+      "best_time": "6:00 AM – 10:30 PM",
+      "summary": "Pune's most famous Ganesh temple paired with Tulshibaug shopping lane.",
+      "nearby_spots": [
+        { "name": "Mahatma Phule Mandai", "type": "Sight", "station_id": "PURPLE_MANDAI", "note": "Historic Gothic-style heritage market" },
+        { "name": "Chitale Bandhu Mithaiwale", "type": "Restaurant", "station_id": "PURPLE_MANDAI", "note": "Famous for Bakarwadi & Amba Barfi" },
+        { "name": "Bedekar Tea Stall (Misal)", "type": "Restaurant", "station_id": "PURPLE_MANDAI", "note": "Legendary Puneri misal pav" }
+      ]
+    },
+    {
+      "id": "fc_road",
+      "name": "FC Road & Fergusson College",
+      "category": "Street & Food Hub",
+      "station_id": "AQUA_DECCAN",
+      "distance_from_station": "300 m walk (4 min)",
+      "best_time": "8:00 AM – 11:00 PM",
+      "summary": "Vibrant youth boulevard lined with heritage South Indian cafes and bookstalls.",
+      "nearby_spots": [
+        { "name": "Vaishali Restaurant", "type": "Cafe", "station_id": "AQUA_DECCAN", "note": "Pune's iconic SPDP & Mysore masala dosa" },
+        { "name": "Cafe Goodluck", "type": "Cafe", "station_id": "AQUA_DECCAN", "note": "Bun maska, Irani chai & keema pav" },
+        { "name": "Roopali Restaurant", "type": "Restaurant", "station_id": "AQUA_DECCAN", "note": "Classic filter coffee & South Indian tiffin" }
+      ]
+    },
+    {
+      "id": "aga_khan_palace",
+      "name": "Aga Khan Palace",
+      "category": "Monument & Museum",
+      "station_id": "AQUA_YERAWADA",
+      "distance_from_station": "900 m (4 min auto / 10 min walk)",
+      "best_time": "9:00 AM – 5:30 PM",
+      "summary": "1892 Italianate palace and Gandhi National Memorial set in lush gardens.",
+      "nearby_spots": [
+        { "name": "German Bakery (Koregaon Park)", "type": "Cafe", "station_id": "AQUA_BUND_GARDEN", "note": "Famous Shrewsbury biscuits & bakery" },
+        { "name": "Prem's Restaurant", "type": "Restaurant", "station_id": "AQUA_BUND_GARDEN", "note": "Garden dining in Koregaon Park" },
+        { "name": "Kalyani Nagar Riverside", "type": "Sight", "station_id": "AQUA_KALYANI_NAGAR", "note": "Evening promenade & cafes" }
+      ]
+    },
+    {
+      "id": "saras_baug",
+      "name": "Saras Baug & Parvati Hill",
+      "category": "Garden & Viewpoint",
+      "station_id": "PURPLE_SWARGATE",
+      "distance_from_station": "800 m (4 min auto / 10 min walk)",
+      "best_time": "6:00 AM – 8:30 PM",
+      "summary": "Lakeside Ganesh temple garden and panoramic hilltop heritage complex.",
+      "nearby_spots": [
+        { "name": "Saras Baug Khau Galli", "type": "Restaurant", "station_id": "PURPLE_SWARGATE", "note": "Evening pav bhaji & chaat stalls" },
+        { "name": "Parvati Museum & Temple", "type": "Sight", "station_id": "PURPLE_SWARGATE", "note": "103-step climb for Pune skyline views" }
+      ]
+    },
+    {
+      "id": "pataleshwar",
+      "name": "Pataleshwar Cave Temple & JM Road",
+      "category": "Rock-Cut Heritage",
+      "station_id": "PURPLE_SHIVAJI_NAGAR",
+      "distance_from_station": "350 m walk (4 min)",
+      "best_time": "8:30 AM – 5:30 PM",
+      "summary": "8th-century Rashtrakuta basalt rock-cut cave temple right off JM Road.",
+      "nearby_spots": [
+        { "name": "Jangli Maharaj (JM) Road", "type": "Sight", "station_id": "AQUA_SAMBHAJI", "note": "Tree-lined cafe & shopping avenue" },
+        { "name": "Wadeshwar (JM Road)", "type": "Restaurant", "station_id": "AQUA_SAMBHAJI", "note": "Popular idli, dosa & filter coffee" }
+      ]
+    },
+    {
+      "id": "balewadi_high_st",
+      "name": "R K Laxman Museum & Balewadi High Street",
+      "category": "Museum & Dining",
+      "station_id": "PINK_BALEWADI_HIGH_ST",
+      "distance_from_station": "250 m walk (3 min)",
+      "best_time": "11:00 AM – 11:00 PM",
+      "summary": "Modern lifestyle street with craft cafes, restaurants, and the Common Man museum.",
+      "nearby_spots": [
+        { "name": "R K Laxman Museum", "type": "Sight", "station_id": "PINK_RK_LAXMAN", "note": "Tribute to India's iconic cartoonist" },
+        { "name": "Balewadi High Street Cafes", "type": "Cafe", "station_id": "PINK_BALEWADI_HIGH_ST", "note": "Artisan coffee, bakeries & dining" }
+      ]
+    },
+    {
+      "id": "bund_garden",
+      "name": "Bund Garden & Osho Teerth Park",
+      "category": "Nature & Park",
+      "station_id": "AQUA_BUND_GARDEN",
+      "distance_from_station": "450 m walk (5 min)",
+      "best_time": "6:00 AM – 6:30 PM",
+      "summary": "Peaceful riverside park and Zen garden sanctuary in Koregaon Park.",
+      "nearby_spots": [
+        { "name": "Kayani Bakery (East St)", "type": "Cafe", "station_id": "AQUA_RUBY_HALL", "note": "Legendary Shrewsbury biscuits & mawa cake" },
+        { "name": "Blue Nile Restaurant", "type": "Restaurant", "station_id": "AQUA_RUBY_HALL", "note": "Classic Pune Irani & Mughlai dining" }
+      ]
+    }
+  ],
+  "corridor_highlights": [
+    { "station_id": "PINK_SPPU", "name": "SPPU Heritage Main Building", "type": "Sight", "note": "Victorian Gothic campus & gardens" },
+    { "station_id": "CIVIL_COURT", "name": "Civil Court Interchange", "type": "Sight", "note": "Connects Pink, Purple & Aqua lines" },
+    { "station_id": "AQUA_PMC", "name": "Shaniwar Wada / Riverfront", "type": "Sight", "note": "5 min walk across Mutha river" },
+    { "station_id": "AQUA_GARWARE", "name": "Prabhat Road & Film Archive", "type": "Cafe", "note": "Quiet tree-lined cafes & NFAI" },
+    { "station_id": "AQUA_RAILWAY_STATION", "name": "Darshan Museum", "type": "Sight", "note": "Interactive heritage museum near Pune Jn" },
+    { "station_id": "PURPLE_PCMC", "name": "Science Park (Pimpri-Chinchwad)", "type": "Sight", "note": "Interactive science exhibits for families" }
+  ]
+}

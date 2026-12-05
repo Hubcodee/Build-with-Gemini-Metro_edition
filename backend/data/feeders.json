@@ -1,0 +1,71 @@
+{
+  "meta": {
+    "verified_by_hand": false,
+    "note": "Baseline PMPML feeder shuttles, Rapido auto feeder stands, and estimated walk times. Verify live frequency and route numbers with PMPML schedule."
+  },
+  "feeders": {
+    "PINK_MAAN": [
+      { "operator": "PMPML Feeder", "route": "F-301", "destination_area": "Hinjawadi Phase 3 Tech Parks", "exit_id": "B", "frequency_min": 10, "fare_inr": 10, "travel_min": 8 },
+      { "operator": "Rapido Auto Feeder", "route": "Rapido Stand B", "destination_area": "Megapolis / Blue Ridge", "exit_id": "B", "frequency_min": 3, "fare_inr": 30, "travel_min": 7 }
+    ],
+    "PINK_HINJAWADI_P2_C1": [
+      { "operator": "PMPML Feeder", "route": "F-305", "destination_area": "Wipro Circle / Infosys Phase 2", "exit_id": "A", "frequency_min": 8, "fare_inr": 10, "travel_min": 6 },
+      { "operator": "Rapido Auto Feeder", "route": "Rapido Stand A", "destination_area": "Blue Ridge Township", "exit_id": "A", "frequency_min": 4, "fare_inr": 35, "travel_min": 9 }
+    ],
+    "PINK_HINJAWADI_P1": [
+      { "operator": "PMPML Feeder", "route": "F-308", "destination_area": "Rajiv Gandhi Infotech Park Phase 1", "exit_id": "A", "frequency_min": 10, "fare_inr": 10, "travel_min": 7 },
+      { "operator": "Rapido Auto Feeder", "route": "Rapido Stand B", "destination_area": "Marunji / Laxmi Chowk", "exit_id": "B", "frequency_min": 4, "fare_inr": 40, "travel_min": 11 }
+    ],
+    "PINK_WAKAD_CHOWK": [
+      { "operator": "PMPML Feeder", "route": "F-312", "destination_area": "Pimple Saudagar / Akurdi Railway Station", "exit_id": "A", "frequency_min": 12, "fare_inr": 15, "travel_min": 14 },
+      { "operator": "PMPML Feeder", "route": "F-314", "destination_area": "Wakad Bhumkar Chowk / Tathawade", "exit_id": "B", "frequency_min": 15, "fare_inr": 15, "travel_min": 12 },
+      { "operator": "Rapido Auto Feeder", "route": "Rapido Stand A", "destination_area": "Kaspate Wasti / Pimple Nilakh", "exit_id": "A", "frequency_min": 4, "fare_inr": 45, "travel_min": 10 }
+    ],
+    "PINK_BALEWADI_HIGH_ST": [
+      { "operator": "PMPML Feeder", "route": "F-318", "destination_area": "Balewadi Phata / Mahalunge", "exit_id": "B", "frequency_min": 15, "fare_inr": 10, "travel_min": 10 },
+      { "operator": "Rapido Auto Feeder", "route": "Rapido Stand A", "destination_area": "Pancard Club Road, Baner", "exit_id": "A", "frequency_min": 3, "fare_inr": 35, "travel_min": 8 }
+    ],
+    "PINK_BANER_GAON": [
+      { "operator": "PMPML Feeder", "route": "F-320", "destination_area": "Sus Gaon / Pashan", "exit_id": "B", "frequency_min": 15, "fare_inr": 15, "travel_min": 14 },
+      { "operator": "Rapido Auto Feeder", "route": "Rapido Stand A", "destination_area": "Veerbhadra Nagar / Balewadi", "exit_id": "A", "frequency_min": 4, "fare_inr": 35, "travel_min": 8 }
+    ],
+    "PINK_AUNDH": [
+      { "operator": "PMPML Feeder", "route": "F-322", "destination_area": "Sangvi / Pimple Gurav", "exit_id": "B", "frequency_min": 12, "fare_inr": 10, "travel_min": 11 },
+      { "operator": "Rapido Auto Feeder", "route": "Rapido Stand A", "destination_area": "Sindh Society / DP Road Aundh", "exit_id": "A", "frequency_min": 3, "fare_inr": 30, "travel_min": 6 }
+    ],
+    "PINK_SPPU": [
+      { "operator": "PMPML Feeder", "route": "F-325", "destination_area": "Senapati Bapat Road / Model Colony", "exit_id": "B", "frequency_min": 10, "fare_inr": 10, "travel_min": 9 },
+      { "operator": "Rapido Auto Feeder", "route": "Rapido Stand A", "destination_area": "Gokhalenagar / Chaturshringi", "exit_id": "A", "frequency_min": 3, "fare_inr": 30, "travel_min": 7 }
+    ],
+    "PINK_SHIVAJI_NAGAR": [
+      { "operator": "PMPML Feeder", "route": "F-104", "destination_area": "FC Road / JM Road / Deccan", "exit_id": "B", "frequency_min": 8, "fare_inr": 10, "travel_min": 10 },
+      { "operator": "PMPML Feeder", "route": "F-108", "destination_area": "Kothrud Stand via Law College Rd", "exit_id": "B", "frequency_min": 15, "fare_inr": 15, "travel_min": 20 }
+    ],
+    "CIVIL_COURT": [
+      { "operator": "PMPML Feeder", "route": "F-101", "destination_area": "PMC / Shaniwar Wada / Laxmi Road", "exit_id": "C", "frequency_min": 7, "fare_inr": 10, "travel_min": 8 },
+      { "operator": "Rapido Auto Feeder", "route": "Rapido Stand A", "destination_area": "Camp / MG Road", "exit_id": "A", "frequency_min": 4, "fare_inr": 45, "travel_min": 12 }
+    ],
+    "AQUA_VANAZ": [
+      { "operator": "PMPML Feeder", "route": "F-201", "destination_area": "Kothrud Depot / Chandni Chowk", "exit_id": "A", "frequency_min": 10, "fare_inr": 10, "travel_min": 10 },
+      { "operator": "PMPML Feeder", "route": "F-203", "destination_area": "Bavdhan / NDA Road", "exit_id": "A", "frequency_min": 15, "fare_inr": 15, "travel_min": 16 },
+      { "operator": "Rapido Auto Feeder", "route": "Rapido Stand B", "destination_area": "Karishma Society / MIT College Road", "exit_id": "B", "frequency_min": 3, "fare_inr": 30, "travel_min": 7 }
+    ],
+    "AQUA_RAMWADI": [
+      { "operator": "PMPML Feeder", "route": "F-215", "destination_area": "EON IT Park / WTC Kharadi", "exit_id": "B", "frequency_min": 10, "fare_inr": 15, "travel_min": 18 },
+      { "operator": "PMPML Feeder", "route": "F-218", "destination_area": "Pune Airport (Lohegaon) via Viman Nagar", "exit_id": "A", "frequency_min": 15, "fare_inr": 20, "travel_min": 15 },
+      { "operator": "Rapido Auto Feeder", "route": "Rapido Stand A", "destination_area": "Viman Nagar Symbiosis / Phoenix Marketcity", "exit_id": "A", "frequency_min": 2, "fare_inr": 35, "travel_min": 8 }
+    ],
+    "PURPLE_SWARGATE": [
+      { "operator": "PMPML Feeder", "route": "F-112", "destination_area": "Katraj / Bibwewadi", "exit_id": "A", "frequency_min": 8, "fare_inr": 15, "travel_min": 18 },
+      { "operator": "PMPML Feeder", "route": "F-115", "destination_area": "Hadapsar / Magarpatta", "exit_id": "A", "frequency_min": 12, "fare_inr": 20, "travel_min": 25 }
+    ]
+  },
+  "walk_estimates": {
+    "PINK_BALEWADI_HIGH_ST": { "Balewadi High Street": 4, "Baner Phata": 12 },
+    "PINK_SPPU": { "SPPU Main Gate": 3, "Model Colony": 14, "Chaturshringi": 8 },
+    "PINK_SHIVAJI_NAGAR": { "Shivajinagar Railway Station": 4, "COEP": 6, "Sancheti Hospital": 7 },
+    "CIVIL_COURT": { "District Court": 2, "Shaniwar Wada": 11, "PMC": 8 },
+    "PINK_HINJAWADI_P2_C1": { "Wipro Circle": 3, "Infosys Phase 2": 10 },
+    "AQUA_VANAZ": { "Kothrud Depot": 12, "MIT College Road": 14, "Karishma Society": 16 }
+  }
+}
