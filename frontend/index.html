@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta name="theme-color" content="#0f766e" />
+  <title>Saathi — Pune Metro AI Co-Pilot</title>
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-row">
+      <div class="brand">
+        <img src="/icon.svg" alt="Saathi" />
+        <div>
+          <h1>SAATHI <span class="line-tag">Pune Metro</span></h1>
+          <small data-i18n="brand_subtitle">Smart Transit Co-Pilot</small>
+        </div>
+      </div>
+      <div class="controls">
+        <span id="netBadge" class="status-badge status-online">Online</span>
+        <span id="userSessionChip" class="session-chip" style="display:none;"></span>
+        <button class="pill" id="btnLogout" style="display:none;" data-i18n="btn_logout">Sign Out</button>
+        <button class="pill active" data-lang="en">EN</button>
+        <button class="pill" data-lang="mr">मराठी</button>
+        <button class="pill" data-lang="hi">हिंदी</button>
+      </div>
+    </div>
+    <div class="mode-bar" id="modeBar" style="display:none;">
+      <span class="mode-label" data-i18n="mode_label">Mode:</span>
+      <button class="pill active" data-mode="standard" data-i18n="mode_standard">Standard</button>
+      <button class="pill" data-mode="aaji" data-i18n="mode_aaji" title="Large text & lift priority">👵 Aaji Mode</button>
+      <button class="pill" data-mode="student" data-i18n="mode_student" title="30% student pass concession & lowest-cost routes">🎒 Student Mode</button>
+      <button class="pill" data-mode="ladies" data-i18n="mode_ladies" title="Ladies Coach 1, well-lit exits & women-only pool">👩 Ladies Mode</button>
+      <button class="pill" data-mode="tourism" title="Explore Pune sights, cafes & metro routes">🗺️ Tourism Mode</button>
+    </div>
+    <nav class="top-tabs" id="topTabs" aria-label="Primary Navigation">
+      <button class="nav-btn active" data-tab="tab-live"><span>📷</span><span data-i18n="nav_live">Live</span></button>
+      <button class="nav-btn" data-tab="tab-ride"><span>🚇</span><span data-i18n="nav_ride">Ride</span></button>
+      <button class="nav-btn" data-tab="tab-pool"><span>🛺</span><span data-i18n="nav_last_mile">Last Mile</span></button>
+      <button class="nav-btn" data-tab="tab-miles"><span>🌿</span><span data-i18n="nav_miles">Miles</span></button>
+      <button class="nav-btn nav-insights-btn" data-tab="tab-insights"><span>📊</span><span data-i18n="nav_insights">Insights</span></button>
+    </nav>
+  </header>
+
+  <section class="auth-container" id="authView">
+    <div class="card auth-card">
+      <div class="auth-header">
+        <h2 data-i18n="auth_title">Welcome to Saathi</h2>
+        <p class="muted" data-i18n="auth_subtitle">Sign in with your mobile number or admin account.</p>
+      </div>
+
+      <div class="auth-role-tabs">
+        <button type="button" class="pill active" id="btnRoleUser" data-auth-role="user" data-i18n="auth_role_user">🚇 Commuter</button>
+        <button type="button" class="pill" id="btnRoleAdmin" data-auth-role="admin" data-i18n="auth_role_admin">🛡️ Admin</button>
+      </div>
+
+      <div id="authMessageBanner" class="alert-banner" style="display:none;"></div>
+
+      <!-- Commuter Mobile + OTP Login -->
+      <div id="userLoginForm" class="auth-form">
+        <div>
+          <label for="loginUserName" data-i18n="lbl_login_name">Your Name (optional)</label>
+          <input type="text" id="loginUserName" placeholder="e.g. Priya / Aaji" />
+        </div>
+        <div>
+          <label for="loginPhone" data-i18n="lbl_login_phone">Mobile Number</label>
+          <div class="phone-input-row">
+            <span class="phone-prefix">+91</span>
+            <input type="tel" id="loginPhone" inputmode="numeric" maxlength="14" placeholder="9876543210" />
+          </div>
+        </div>
+        <div class="row-actions">
+          <button type="button" class="btn" id="btnRequestOtp" data-i18n="btn_send_otp">Send OTP</button>
+        </div>
+
+        <div id="otpStepBox" class="otp-step-box" style="display:none;">
+          <div id="demoOtpNotice" class="alert-banner alert-success" style="display:none;">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+              <span><b data-i18n="demo_otp_label">Demo OTP:</b> <code id="demoOtpValue" style="font-size:1.05rem; letter-spacing:2px;"></code></span>
+              <button type="button" class="btn secondary small" id="btnFillDemoOtp" data-i18n="btn_fill_otp">Auto-fill OTP</button>
+            </div>
+          </div>
+          <div>
+            <label for="loginOtpInput" data-i18n="lbl_enter_otp">Enter 6-digit OTP</label>
+            <input type="text" id="loginOtpInput" inputmode="numeric" maxlength="6" placeholder="6-digit OTP" />
+          </div>
+          <div class="row-actions">
+            <button type="button" class="btn green" id="btnVerifyOtp" data-i18n="btn_verify_otp">Verify &amp; Sign In</button>
+            <button type="button" class="btn secondary" id="btnResetOtp" data-i18n="btn_resend_otp">Resend / Change</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Admin Login -->
+      <div id="adminLoginForm" class="auth-form" style="display:none;">
+        <div>
+          <label for="loginAdminUser" data-i18n="lbl_admin_user">Admin Username</label>
+          <input type="text" id="loginAdminUser" placeholder="Enter admin username" autocomplete="username" />
+        </div>
+        <div>
+          <label for="loginAdminPass" data-i18n="lbl_admin_pass">Admin Password</label>
+          <input type="password" id="loginAdminPass" placeholder="Enter admin password" autocomplete="current-password" />
+        </div>
+        <div class="row-actions">
+          <button type="button" class="btn" id="btnAdminLogin" data-i18n="btn_admin_signin">Sign In as Admin</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container" id="appMain" style="display:none;">
+    <div id="activeModeBanner" class="mode-banner" style="display:none;"></div>
+    <!-- TAB 1: SAATHI LIVE (POINT & ASK) -->
+    <section id="tab-live" class="panel active">
+      <div class="card">
+        <h2 data-i18n="live_title">📷 Saathi Live — Point &amp; Ask</h2>
+        <p class="muted" data-i18n="live_desc">Point your camera or upload a Pune Metro route/station map photo and ask in English, Marathi, or Hindi. Non-map images are automatically rejected.</p>
+
+        <div id="liveRideContextBar" class="alert-banner alert-warn" style="display:none; margin-bottom:10px;"></div>
+
+        <div class="camera-box" id="cameraBox">
+          <video id="cameraVideo" autoplay playsinline muted style="display:none;"></video>
+          <img id="capturedPreview" alt="Captured metro map" style="display:none;" />
+          <span id="cameraPlaceholder" class="muted" data-i18n="cam_placeholder">Camera off — start camera or upload a Pune Metro map photo</span>
+        </div>
+        <canvas id="captureCanvas" style="display:none;"></canvas>
+
+        <div class="row-actions" style="margin-top:10px;">
+          <button class="btn secondary" id="btnStartCam" data-i18n="btn_start_cam">Start Camera</button>
+          <button class="btn aqua" id="btnSnapCam" disabled data-i18n="btn_snap_cam">Scan Map Frame</button>
+          <label class="btn secondary" style="margin:0;">
+            <span data-i18n="btn_upload_map">Upload Metro Map</span>
+            <input type="file" id="askImageInput" accept="image/*" capture="environment" hidden />
+          </label>
+          <button class="btn secondary small" id="btnClearMap" style="display:none;" data-i18n="btn_clear_map">Clear Photo</button>
+        </div>
+
+        <div id="mapValidationBanner" class="alert-banner" style="display:none;"></div>
+
+        <div style="margin-top:12px;">
+          <label for="askQuestionText" data-i18n="ask_label">Question (speak via Push-to-Talk or type)</label>
+          <input type="text" id="askQuestionText" placeholder="e.g. When will my stop come? / Which exit has a lift?" />
+        </div>
+
+        <div class="chips" id="quickQuestionChips" style="margin-top:8px;">
+          <button class="chip quick-q" data-q="When will my stop come and which side should I exit?">When will my stop come?</button>
+          <button class="chip quick-q" data-q="Which exit has a lift or escalator?">Which exit has a lift?</button>
+          <button class="chip quick-q" data-q="Which exit for the Hinjawadi feeder bus?">Which exit for feeder?</button>
+          <button class="chip quick-q" data-q="Where is the interchange platform at Civil Court?">Civil Court interchange?</button>
+        </div>
+
+        <div class="row-actions" style="margin-top:12px;">
+          <button class="btn" id="btnRecordAsk" data-i18n="btn_record">🎙️ Hold / Tap to Record (5s)</button>
+          <button class="btn green" id="btnSendAsk" data-i18n="btn_ask_saathi">Ask Saathi</button>
+          <button class="btn secondary" id="btnLiveWs" data-i18n="btn_live_ws">⚡ Live Voice Beta</button>
+        </div>
+
+        <div id="liveWsStatus" class="alert-banner alert-warn" style="display:none;"></div>
+
+        <div id="askResult" class="answer-box" style="display:none; margin-top:12px;">
+          <strong id="askSourceTag">Saathi Answer</strong>
+          <p id="askAnswerText" style="margin:6px 0;"></p>
+          <div class="row-actions" style="margin-top:8px;">
+            <button class="pill" id="btnSpeakAgain" data-i18n="btn_read_aloud">🔊 Read Aloud</button>
+            <button class="pill" id="btnPauseSpeech" disabled>⏸ Pause</button>
+            <button class="pill" id="btnStopSpeech" disabled>⏹ Stop</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: OFFLINE RIDE & STOP COUNTER -->
+    <section id="tab-ride" class="panel">
+      <div class="card">
+        <h2 data-i18n="ride_title">🚇 On-Board Stop Counter (Works Offline)</h2>
+        <p class="muted" data-i18n="ride_desc">Uses your phone's accelerometer + timetable fusion to count stops underground even with zero internet.</p>
+
+        <div class="station-row">
+          <div>
+            <label for="rideSource" data-i18n="lbl_boarding">Boarding Station</label>
+            <select id="rideSource"></select>
+          </div>
+          <button class="btn secondary btn-swap" id="btnSwapStations" title="Swap stations">⇄</button>
+          <div>
+            <label for="rideDest" data-i18n="lbl_destination">Destination Station</label>
+            <select id="rideDest"></select>
+          </div>
+        </div>
+
+        <div id="routeSummaryBox" style="margin-top:10px;" class="muted"></div>
+        <div id="routeStationStepper" class="station-stepper"></div>
+
+        <div class="progress-track">
+          <div class="progress-fill" id="stopProgressFill"></div>
+        </div>
+        <div style="display:flex; justify-content:space-between; font-weight:700; gap:8px; flex-wrap:wrap;">
+          <span id="stopCounterText">Station 0 of 0</span>
+          <span id="sensorVarText" class="muted">Sensor: idle</span>
+        </div>
+
+        <div id="motionStatusBanner" class="alert-banner alert-warn" style="display:none;"></div>
+        <div id="stopAlertBanner" class="answer-box" style="display:none; margin-top:10px;"></div>
+
+        <div class="ride-actions-grid" style="margin-top:12px;">
+          <button class="btn" id="btnStartRide" data-i18n="btn_start_ride">▶️ Start Stop Counter</button>
+          <button class="btn secondary" id="btnManualStop" disabled data-i18n="btn_manual_stop">+1 Manual Stop</button>
+          <button class="btn aqua" id="btnReplayTrace" data-i18n="btn_replay_trace">🔁 Replay Train Trace (Indoor Demo)</button>
+          <button class="btn danger" id="btnStopRide" disabled data-i18n="btn_end_ride">⏹ End Ride</button>
+        </div>
+
+        <div class="row-actions" style="margin-top:10px;">
+          <button class="btn green small" id="btnGoVerify" style="display:none;" data-i18n="btn_go_verify">Proceed to Proof-of-Ride &amp; Green Miles →</button>
+          <button class="btn secondary small" id="btnShareTripRide" style="display:none;" data-i18n="btn_share_trip">📍 Share Live Trip Status</button>
+        </div>
+        <div id="tripShareBox" class="answer-box" style="display:none; margin-top:10px;"></div>
+      </div>
+
+      <div class="card" id="safetyModeCard" style="display:none;">
+        <h3 id="safetyModeTitle">🛡️ Safety &amp; Parent SOS Tracking</h3>
+        <p class="muted" id="safetyModeHint">Share live ride status with a parent or guardian, or trigger an instant SOS alert.</p>
+        <div class="grid-2">
+          <div>
+            <label for="guardianName">Parent / Guardian Name</label>
+            <input type="text" id="guardianName" placeholder="e.g. Aai / Baba" />
+          </div>
+          <div>
+            <label for="guardianPhone">Parent / Guardian Phone</label>
+            <input type="tel" id="guardianPhone" placeholder="e.g. +91 98XXXXXXXX" />
+          </div>
+        </div>
+        <div class="row-actions" style="margin-top:12px;">
+          <button class="btn aqua" id="btnShareLive">📍 Share Live Status</button>
+          <button class="btn danger" id="btnTriggerSos">🚨 SOS Alert</button>
+          <button class="btn green" id="btnResolveSos" style="display:none;">✅ Mark Safe</button>
+        </div>
+        <div id="safetyStatusBox" class="answer-box" style="display:none; margin-top:12px;">
+          <strong id="safetyStatusTitle">Live Tracking Active</strong>
+          <p id="safetyStatusText" style="margin:6px 0;"></p>
+          <div class="row-actions" style="margin-top:6px;">
+            <a id="safetyTrackLink" href="#" target="_blank" class="pill" style="text-decoration:none;">🔗 Open Tracker</a>
+            <button class="pill" id="btnCopyTrackUrl">📋 Copy Link</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="tourismCard" style="display:none;">
+        <h3>🗺️ Pune Metro Tourism Guide</h3>
+        <p class="muted">Select a popular Pune landmark to get the best Metro route plus top cafes, restaurants &amp; sights along the way.</p>
+        <div class="grid-2">
+          <div>
+            <label for="tourismSource">Your Current / Boarding Station</label>
+            <select id="tourismSource"></select>
+          </div>
+          <div>
+            <label for="tourismDest">Popular Pune Destination</label>
+            <select id="tourismDest"></select>
+          </div>
+        </div>
+        <div id="tourismQuickChips" class="chips" style="margin-top:10px;"></div>
+        <div class="row-actions" style="margin-top:12px;">
+          <button class="btn secondary" id="btnTourismGps" type="button">📍 Detect Nearest Station (GPS)</button>
+          <button class="btn" id="btnTourismPlan" type="button">🗺️ Get Ride &amp; Places</button>
+        </div>
+        <div id="tourismResultBox" style="display:none; margin-top:14px;">
+          <div id="tourismRouteBox" class="answer-box"></div>
+          <h4 style="margin:12px 0 8px 0;">☕ Most Visited Cafes, Restaurants &amp; Places on This Route</h4>
+          <div id="tourismSpotsList" style="display:flex; flex-direction:column; gap:8px;"></div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE OFFLINE SVG METRO MAP (Issue #23) -->
+      <div class="card" id="metroMapCard">
+        <div class="admin-header-row">
+          <h3 style="margin:0;" data-i18n="map_title">🗺️ Pune Metro Network Map (Offline)</h3>
+          <div class="row-actions">
+            <button type="button" class="pill active" id="mapPickSrcBtn" data-map-pick="source" data-i18n="map_pick_src">Tap sets: Boarding</button>
+            <button type="button" class="pill" id="mapPickDstBtn" data-map-pick="dest" data-i18n="map_pick_dst">Tap sets: Destination</button>
+          </div>
+        </div>
+        <p class="muted" id="metroMapHoverLabel" style="margin:6px 0;" data-i18n="map_hint">Tap any station on Pink, Purple, or Aqua lines to set your trip. Civil Court connects all 3 lines.</p>
+        <div class="metro-map-wrap">
+          <svg id="metroMapSvg" viewBox="0 0 680 360" role="img" aria-label="Pune Metro Network Map"></svg>
+        </div>
+        <div class="map-legend">
+          <span><i class="dot" style="background:#ec4899;"></i> Pink (Line 3)</span>
+          <span><i class="dot" style="background:#9333ea;"></i> Purple</span>
+          <span><i class="dot" style="background:#06b6d4;"></i> Aqua</span>
+          <span><i class="dot" style="background:#f59e0b;"></i> Civil Court Interchange</span>
+          <span><i class="dot ring"></i> Underground</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: LAST MILE & METRO POOL -->
+    <section id="tab-pool" class="panel">
+      <div class="card">
+        <h2 data-i18n="plan_title">🛺 Last-Mile Planner &amp; Metro Pool</h2>
+        <div class="grid-2">
+          <div>
+            <label for="planExitStation" data-i18n="lbl_exit_station">Exit Station</label>
+            <select id="planExitStation"></select>
+          </div>
+          <div>
+            <label for="planDest" data-i18n="lbl_final_dest">Final Destination</label>
+            <input type="text" id="planDest" value="Wipro Circle Phase 2" placeholder="e.g. Wipro Circle, Karishma Society" />
+          </div>
+        </div>
+
+        <div class="row-actions" style="margin-top:10px; align-items:center; justify-content:space-between;">
+          <label style="display:flex; align-items:center; gap:6px; margin:0; color:var(--text);">
+            <input type="checkbox" id="planAccessCheck" /> <span data-i18n="lbl_prioritize_lift">Prioritize Lift / Escalator Exits</span>
+          </label>
+          <button class="btn" id="btnGetPlan" data-i18n="btn_compare_plan">Compare Last-Mile Options</button>
+        </div>
+
+        <div id="planResultBox" style="margin-top:12px; display:none;">
+          <div id="planMetroMeta" class="metro-meta-card" style="display:none;"></div>
+          <div id="planExitGatesList" class="gates-grid" style="display:none;"></div>
+          <div class="answer-box" id="planSummaryText"></div>
+          <div id="planOptionsList" style="display:flex; flex-direction:column; gap:8px; margin-top:10px;"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 data-i18n="pool_title">🤝 Metro Pool — Share Auto &amp; Earn ×1.5 Miles</h3>
+        <div class="grid-2">
+          <div>
+            <label for="poolRiderName" data-i18n="lbl_your_name">Your Name</label>
+            <input type="text" id="poolRiderName" value="" placeholder="Enter your name (e.g. Priya)" />
+          </div>
+          <div>
+            <label for="poolDest" data-i18n="lbl_heading_to">Heading To</label>
+            <input type="text" id="poolDest" value="Infosys Phase 2 Circle" placeholder="e.g. Wipro Circle, Kothrud Depot" />
+          </div>
+        </div>
+        <div class="row-actions" style="margin-top:10px;">
+          <label style="display:flex; align-items:center; gap:6px; margin:0; color:var(--text);">
+            <input type="checkbox" id="poolWomenOnly" /> <span data-i18n="lbl_women_only">Women-only pool</span>
+          </label>
+          <label style="display:flex; align-items:center; gap:6px; margin:0; color:var(--text);">
+            <input type="checkbox" id="poolSimulate" checked /> <span data-i18n="lbl_simulate_peers">Simulate co-riders (demo)</span>
+          </label>
+        </div>
+        <div class="row-actions" style="margin-top:10px;">
+          <button class="btn green" id="btnJoinPool" data-i18n="btn_find_pool">Find Metro Pool Match</button>
+          <button class="btn secondary small" id="btnShareTripPool" style="display:none;" data-i18n="btn_share_trip">📍 Share Live Trip Status</button>
+        </div>
+        <div id="poolMatchBox" class="celebrate pool-card" style="display:none; margin-top:12px;"></div>
+        <div id="poolShareBox" class="answer-box" style="display:none; margin-top:10px;"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: PROOF-OF-RIDE & GREEN MILES WALLET -->
+    <section id="tab-miles" class="panel">
+      <div class="card">
+        <h2 data-i18n="miles_title">🎟️ Proof-of-Ride &amp; Green Miles</h2>
+        <p class="muted" data-i18n="miles_desc">3-signal verification: Gemini Vision Ticket + Motion Stop Count + Ride Duration. Works offline &amp; syncs later.</p>
+
+        <div class="grid-2">
+          <div>
+            <label for="verifyRiderId" data-i18n="lbl_rider_id">Rider ID</label>
+            <input type="text" id="verifyRiderId" value="aaji_demo" />
+          </div>
+          <div>
+            <label for="verifyBaseline" data-i18n="lbl_baseline">Usual Alternative Mode</label>
+            <select id="verifyBaseline">
+              <option value="cng_auto">CNG Auto-Rickshaw (0.108 kg CO₂/pkm)</option>
+              <option value="petrol_car">Petrol Car (0.135 kg CO₂/pkm)</option>
+              <option value="two_wheeler">Petrol Two-Wheeler (0.042 kg CO₂/pkm)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top:8px;">
+          <div>
+            <label for="verifyStops" data-i18n="lbl_obs_stops">Observed Stops (from Ride tab)</label>
+            <input type="number" id="verifyStops" value="7" min="0" />
+          </div>
+          <div>
+            <label for="verifyDuration" data-i18n="lbl_obs_dur">Observed Duration (sec)</label>
+            <input type="number" id="verifyDuration" value="750" min="10" />
+          </div>
+        </div>
+
+        <div style="margin-top:8px;">
+          <label for="verifyTicketId">Ticket / QR ID (required for instant credit; leave blank for admin review)</label>
+          <input type="text" id="verifyTicketId" placeholder="e.g. PM-2026-8842 (or upload ticket photo below)" />
+        </div>
+
+        <div style="margin-top:8px;">
+          <label for="verifyTicketFile" data-i18n="lbl_ticket_file">QR / WhatsApp Ticket Screenshot (optional if Ticket ID entered)</label>
+          <input type="file" id="verifyTicketFile" accept="image/*" />
+          <div class="row-actions" style="margin-top:8px;">
+            <button type="button" class="btn secondary small" id="btnToggleTicketCam" data-i18n="btn_scan_ticket_cam">📷 Scan Ticket with Camera</button>
+            <button type="button" class="btn aqua small" id="btnSnapTicketCam" style="display:none;" data-i18n="btn_capture_ticket">📸 Capture Ticket</button>
+            <button type="button" class="btn secondary small" id="btnClearTicketCam" style="display:none;" data-i18n="btn_clear_map">Clear Photo</button>
+          </div>
+          <div id="ticketCamBox" class="camera-box" style="display:none; margin-top:8px; min-height:140px;">
+            <video id="ticketCamVideo" autoplay playsinline muted style="display:none;"></video>
+            <img id="ticketCamPreview" alt="Captured ticket" style="display:none;" />
+          </div>
+          <canvas id="ticketCamCanvas" style="display:none;"></canvas>
+        </div>
+
+        <div class="row-actions" style="margin-top:10px;">
+          <label style="display:flex; align-items:center; gap:6px; margin:0; color:var(--text);">
+            <input type="checkbox" id="milesOffPeak" checked /> <span data-i18n="lbl_off_peak">Off-Peak (×2)</span>
+          </label>
+          <label style="display:flex; align-items:center; gap:6px; margin:0; color:var(--text);">
+            <input type="checkbox" id="milesPooled" /> <span data-i18n="lbl_pooled">Pooled Last Mile (×1.5)</span>
+          </label>
+        </div>
+
+        <div class="row-actions" style="margin-top:12px;">
+          <button class="btn green" id="btnVerifyAndEarn" data-i18n="btn_verify_earn">Verify Ride &amp; Earn Green Miles</button>
+          <button class="btn secondary" id="btnSyncOffline"><span data-i18n="btn_sync_offline">🔄 Sync Offline Queue</span> (<span id="offlineQueueCount">0</span>)</button>
+        </div>
+
+        <div id="verifyResultBox" style="margin-top:12px; display:none;"></div>
+      </div>
+
+      <div class="card">
+        <div class="admin-header-row">
+          <h3 style="margin:0;" data-i18n="wallet_title">🌿 Green Miles Wallet</h3>
+          <button type="button" class="btn secondary small" id="btnShareCarbonStory" data-i18n="btn_share_carbon">📣 Share Carbon Impact</button>
+        </div>
+        <div class="grid-2" style="margin-top:8px;">
+          <div>
+            <div class="muted" data-i18n="lbl_total_miles">Total Miles</div>
+            <div class="big-num" id="walletMiles">0</div>
+          </div>
+          <div>
+            <div class="muted" data-i18n="lbl_co2_avoided">CO₂ Avoided</div>
+            <div class="big-num" id="walletCo2">0 kg</div>
+            <div class="muted" id="walletCarbonEquiv" style="font-size:0.76rem;"></div>
+          </div>
+        </div>
+        <div id="walletHistory" style="margin-top:10px;" class="muted"></div>
+      </div>
+
+      <!-- GREEN MILES REWARDS MARKETPLACE (Issue #24) -->
+      <div class="card" id="rewardsCard">
+        <h3 data-i18n="rewards_title">🎁 Redeem Green Miles</h3>
+        <p class="muted" data-i18n="rewards_desc">Spend your earned Green Miles on Pune Metro top-ups, PMPML feeders, and Metro Pool vouchers.</p>
+        <div id="rewardRedeemStatus" class="alert-banner" style="display:none;"></div>
+        <div id="rewardsCatalogList" class="rewards-grid" style="margin-top:10px;"></div>
+        <div id="walletRedemptions" style="margin-top:12px;" class="muted"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: ADMIN-ONLY INSIGHTS -->
+    <section id="tab-insights" class="panel">
+      <div class="card" id="insightsDashboard">
+        <div class="admin-header-row">
+          <h2 style="margin:0;" data-i18n="insights_title">📊 Feeder Gaps &amp; ESG Insights</h2>
+          <span class="line-tag" data-i18n="admin_only_badge">Admin Insights</span>
+        </div>
+        <p class="muted" data-i18n="insights_desc">Aggregated, k-anonymized (k ≥ 5) trip insights generated with Gemini.</p>
+        <div class="row-actions">
+          <button class="btn" id="btnInsightsOperator" data-i18n="btn_ins_operator">Maha Metro / PMPML Feeder Gaps</button>
+          <button class="btn aqua" id="btnInsightsEmployer" data-i18n="btn_ins_employer">Employer Scope 3 ESG Report</button>
+        </div>
+
+        <div class="grid-2" style="margin-top:12px;">
+          <div class="card" style="padding:10px;">
+            <div class="muted" data-i18n="lbl_verified_rides">Verified Hackathon Rides</div>
+            <div class="big-num" id="insTotalRides">-</div>
+          </div>
+          <div class="card" style="padding:10px;">
+            <div class="muted" data-i18n="lbl_total_co2">Total CO₂ Avoided</div>
+            <div class="big-num" id="insTotalCo2">-</div>
+          </div>
+        </div>
+
+        <div id="insBars" style="margin-top:12px;"></div>
+        <div id="insMarkdown" class="markdown-box" style="margin-top:10px;" data-i18n="ins_prompt">Click a report button above to generate insights.</div>
+      </div>
+
+      <!-- ADMIN PENDING PROOF-OF-RIDE MODERATION (Issue #25) -->
+      <div class="card" id="pendingModerationCard">
+        <div class="admin-header-row">
+          <h3 style="margin:0;" data-i18n="pending_title">🛡️ Pending Proof-of-Ride Moderation</h3>
+          <button type="button" class="btn secondary small" id="btnRefreshPending" data-i18n="btn_refresh_pending">🔄 Refresh Queue</button>
+        </div>
+        <p class="muted" data-i18n="pending_desc">Review low-confidence or noisy sensor rides held in pending status. Approving credits Green Miles automatically.</p>
+        <div id="pendingModerationMsg" class="alert-banner" style="display:none;"></div>
+        <div id="pendingRidesList" style="display:flex; flex-direction:column; gap:8px; margin-top:10px;"></div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" id="bottomNav" aria-label="Mobile Navigation">
+    <button class="nav-btn active" data-tab="tab-live"><span>📷</span><span data-i18n="nav_live">Live</span></button>
+    <button class="nav-btn" data-tab="tab-ride"><span>🚇</span><span data-i18n="nav_ride">Ride</span></button>
+    <button class="nav-btn" data-tab="tab-pool"><span>🛺</span><span data-i18n="nav_last_mile">Last Mile</span></button>
+    <button class="nav-btn" data-tab="tab-miles"><span>🌿</span><span data-i18n="nav_miles">Miles</span></button>
+    <button class="nav-btn nav-insights-btn" id="navInsightsBtn" data-tab="tab-insights"><span id="navInsightsIcon">📊</span><span data-i18n="nav_insights">Insights</span></button>
+  </nav>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

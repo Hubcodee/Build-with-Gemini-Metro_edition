@@ -1,0 +1,17 @@
+{
+  "name": "Saathi — Pune Metro AI Co-Pilot",
+  "short_name": "Saathi",
+  "description": "Voice-first, offline-ready Pune Metro companion with Proof-of-Ride, Green Miles & Metro Pool.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#0f766e",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
