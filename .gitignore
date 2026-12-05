@@ -1,0 +1,27 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+saathi-secrets.json
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# Local DB & runtime artifacts
+*.db
+*.sqlite
+*.sqlite3
+
+# Node / Editor / OS
+node_modules/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
